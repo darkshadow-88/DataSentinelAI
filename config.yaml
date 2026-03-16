@@ -1,0 +1,42 @@
+# ═══════════════════════════════════════════════════════════
+#  DataSentinel AI — Configuration
+# ═══════════════════════════════════════════════════════════
+
+pipeline:
+  workers: 4
+  batch_size: 1024
+  null_threshold: 0.3
+  duplicate_threshold: 0.05
+  cardinality_zscore: 3.0
+
+anomaly_detection:
+  enabled: true
+  model: vae
+  latent_dim: 32
+  hidden_dims: [128, 64]
+  threshold_sigma: 2.5
+  epochs: 50
+  batch_size: 256
+  learning_rate: 0.001
+  beta: 0.5
+  device: auto
+
+text_quality:
+  enabled: true
+  min_length: 10
+  language: en
+  max_features: 10000
+  ensemble_weights: [0.4, 0.35, 0.25]
+  quality_threshold: 0.6
+
+drift_detection:
+  enabled: true
+  reference_window: 10000
+  methods: [ks, psi, js_divergence]
+  alert_threshold: 0.05
+
+reporting:
+  format: [html, json]
+  include_visualizations: true
+  output_dir: reports
+  timestamp_reports: true
